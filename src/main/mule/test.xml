@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="4cfc4e96-37c1-4caa-a64a-1d5fe83f5d43" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="testFlow" doc:id="e4d23a53-f17d-4a9c-a396-7ea4e7192dfc" >
+		<http:listener doc:name="Listener" doc:id="6868e9f0-a47e-45e3-b74a-2c2c16c0a95c" config-ref="HTTP_Listener_config" path="test"/>
+		<set-payload value='#["welcome to mule"]' doc:name="Set Payload" doc:id="11b87dba-5216-4abc-8966-19ae80864156" />
+		<logger level="INFO" doc:name="Logger" doc:id="7dadf874-7289-44a4-9cc6-b696e002dc9e" message="#[payload]"/>
+	</flow>
+</mule>
